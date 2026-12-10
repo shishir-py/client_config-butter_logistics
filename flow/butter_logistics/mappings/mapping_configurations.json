@@ -1,0 +1,1078 @@
+[
+  {
+    "_id": "6aba34bafe75cd9862552b13",
+    "automation_customer_id": "6aba302479e5cd001d927920",
+    "automation_customer_name": "Butter Logistics",
+    "config": {
+      "layout": {
+        "general": {
+          "default_style": {
+            "color": {
+              "background": "#DFF1FE",
+              "primary": "#0E659E"
+            }
+          },
+          "title": "Bill Of Lading Configuration"
+        },
+        "layout": [
+          {
+            "access_key": "bill_of_lading_number",
+            "class": "col-4",
+            "key": "bill_of_lading_number",
+            "label": "Bill Of Lading Number",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.bill_of_lading_number"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.bill_of_lading_number"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "scac_code",
+            "class": "col-4",
+            "key": "scac_code",
+            "label": "Scac Code",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.scac_code"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.scac_code"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "bl_type",
+            "class": "col-4",
+            "key": "bl_type",
+            "label": "Bl Type",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.bl_type"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.bl_type"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "shipped_on_board_date",
+            "class": "col-4",
+            "key": "shipped_on_board_date",
+            "label": "Shipped On Board Date",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.shipped_on_board_date"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.shipped_on_board_date"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "issue_date",
+            "class": "col-4",
+            "key": "issue_date",
+            "label": "Issue Date",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.issue_date"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.issue_date"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "issue_place",
+            "class": "col-4",
+            "key": "issue_place",
+            "label": "Issue Place",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.issue_place"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.issue_place"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "freight_term",
+            "class": "col-4",
+            "key": "freight_term",
+            "label": "Freight Term",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.freight_term"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.freight_term"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "number_of_originals",
+            "class": "col-4",
+            "key": "number_of_originals",
+            "label": "Number Of Originals",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.number_of_originals"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.number_of_originals"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "total_quantity",
+            "class": "col-4",
+            "key": "total_quantity",
+            "label": "Total Quantity",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.total_quantity"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.total_quantity"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "quantity_uom",
+            "class": "col-4",
+            "key": "quantity_uom",
+            "label": "Quantity Uom",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.quantity_uom"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.quantity_uom"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "total_gross_weight",
+            "class": "col-4",
+            "key": "total_gross_weight",
+            "label": "Total Gross Weight",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.total_gross_weight"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.total_gross_weight"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "weight_uom",
+            "class": "col-4",
+            "key": "weight_uom",
+            "label": "Weight Uom",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.weight_uom"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.weight_uom"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "total_volume",
+            "class": "col-4",
+            "key": "total_volume",
+            "label": "Total Volume",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.total_volume"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.total_volume"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "volume_uom",
+            "class": "col-4",
+            "key": "volume_uom",
+            "label": "Volume Uom",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.volume_uom"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.volume_uom"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "shipper_name",
+            "class": "col-4",
+            "key": "shipper_name",
+            "label": "Shipper Name",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.shipper_name"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.shipper_name"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "shipper_address",
+            "class": "col-4",
+            "key": "shipper_address",
+            "label": "Shipper Address",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.shipper_address"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.shipper_address"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "consignee_name",
+            "class": "col-4",
+            "key": "consignee_name",
+            "label": "Consignee Name",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.consignee_name"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.consignee_name"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "consignee_address",
+            "class": "col-4",
+            "key": "consignee_address",
+            "label": "Consignee Address",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.consignee_address"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.consignee_address"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "notify_name",
+            "class": "col-4",
+            "key": "notify_name",
+            "label": "Notify Name",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.notify_name"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.notify_name"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "notify_address_details",
+            "class": "col-4",
+            "key": "notify_address_details",
+            "label": "Notify Address Details",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.notify_address_details"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.notify_address_details"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "carrier_name",
+            "class": "col-4",
+            "key": "carrier_name",
+            "label": "Carrier Name",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.carrier_name"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.carrier_name"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "forwarding_agent_name",
+            "class": "col-4",
+            "key": "forwarding_agent_name",
+            "label": "Forwarding Agent Name",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.forwarding_agent_name"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.forwarding_agent_name"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "place_of_receipt",
+            "class": "col-4",
+            "key": "place_of_receipt",
+            "label": "Place Of Receipt",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.place_of_receipt"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.place_of_receipt"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "pre_carriage_by",
+            "class": "col-4",
+            "key": "pre_carriage_by",
+            "label": "Pre Carriage By",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.pre_carriage_by"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.pre_carriage_by"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "port_of_loading",
+            "class": "col-4",
+            "key": "port_of_loading",
+            "label": "Port Of Loading",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.port_of_loading"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.port_of_loading"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "port_of_discharge",
+            "class": "col-4",
+            "key": "port_of_discharge",
+            "label": "Port Of Discharge",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.port_of_discharge"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.port_of_discharge"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "place_of_delivery",
+            "class": "col-4",
+            "key": "place_of_delivery",
+            "label": "Place Of Delivery",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.place_of_delivery"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.place_of_delivery"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "service_type",
+            "class": "col-4",
+            "key": "service_type",
+            "label": "Service Type",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.service_type"
+                        },
+                        ""
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.service_type"
+                        },
+                        null
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": false
+            },
+            "tab": "details",
+            "type": "text"
+          },
+          {
+            "access_key": "cargo_and_container_details",
+            "class": "col-12",
+            "fields": [
+              {
+                "access_key": "seal_number",
+                "key": "seal_number",
+                "label": "Seal Number",
+                "setting": {
+                  "is_hidden": false,
+                  "required": false
+                },
+                "type": "text"
+              },
+              {
+                "access_key": "marks_and_numbers",
+                "key": "marks_and_numbers",
+                "label": "Marks And Numbers",
+                "setting": {
+                  "is_hidden": false,
+                  "required": false
+                },
+                "type": "text"
+              },
+              {
+                "access_key": "package_quantity",
+                "key": "package_quantity",
+                "label": "Package Quantity",
+                "setting": {
+                  "is_hidden": false,
+                  "required": false
+                },
+                "type": "text"
+              },
+              {
+                "access_key": "cargo_description",
+                "key": "cargo_description",
+                "label": "Cargo Description",
+                "setting": {
+                  "is_hidden": false,
+                  "required": false
+                },
+                "type": "text"
+              },
+              {
+                "access_key": "gross_weight",
+                "key": "gross_weight",
+                "label": "Gross Weight",
+                "setting": {
+                  "is_hidden": false,
+                  "required": false
+                },
+                "type": "text"
+              },
+              {
+                "access_key": "volume",
+                "key": "volume",
+                "label": "Volume",
+                "setting": {
+                  "is_hidden": false,
+                  "required": false
+                },
+                "type": "text"
+              },
+              {
+                "access_key": "container_size_type",
+                "key": "container_size_type",
+                "label": "Container Size Type",
+                "setting": {
+                  "is_hidden": false,
+                  "required": false
+                },
+                "type": "text"
+              }
+            ],
+            "key": "cargo_and_container_details",
+            "setting": {
+              "required": false,
+              "showCheckbox": false,
+              "sortable": true
+            },
+            "tab": "cargo_and_container_details",
+            "type": "form-array",
+            "ui_type": "table"
+          }
+        ],
+        "tabs": [
+          {
+            "is_collapsed": false,
+            "key": "details",
+            "label": "Details"
+          },
+          {
+            "is_collapsed": false,
+            "key": "cargo_and_container_details",
+            "label": "Cargo And Container Details",
+            "setting": {
+              "is_hidden": {
+                "json": {
+                  "or": [
+                    {
+                      "===": [
+                        {
+                          "var": "data.cargo_and_container_details"
+                        },
+                        null
+                      ]
+                    },
+                    {
+                      "===": [
+                        {
+                          "var": "data.cargo_and_container_details.length"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "created_at": "2026-09-28T09:34:51.440Z",
+    "fields": [],
+    "file_type": "bill_of_lading",
+    "invisible_fields": [],
+    "is_disabled": false,
+    "is_master": false,
+    "operation_id": "6aba3434fd6d3800242cbed5",
+    "operation_ref_id": "6aba3434fd6d3800242cbed5",
+    "should_force_map": false,
+    "sub_file_types": [],
+    "updated_at": "2026-09-28T09:34:51.440Z"
+  }
+]

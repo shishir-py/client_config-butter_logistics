@@ -1,0 +1,12 @@
+{
+  "_id": "6aba34bb79e5cd001d927cf9",
+  "automation_customer_id": "6aba302479e5cd001d927920",
+  "created_at": "2026-09-28T09:34:51.169Z",
+  "db_collections": [],
+  "identifier": "reformat_file-reformat_classification",
+  "operation_id": "6aba3434fd6d3800242cbed5",
+  "operation_ref_id": "6aba3434fd6d3800242cbed5",
+  "properties": {},
+  "type": "STATE",
+  "updated_at": "2026-09-28T09:34:51.169Z"
+}

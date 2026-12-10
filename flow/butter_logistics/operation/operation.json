@@ -1,0 +1,1245 @@
+{
+  "_id": "6aba3434fd6d3800242cbed5",
+  "additional_configs": {},
+  "auto_generated": true,
+  "automation_customer_id": "6aba302479e5cd001d927920",
+  "booking_form_config": [],
+  "business_id": "6aba302479e5cd001d927920",
+  "created_at": "2026-09-28T09:32:37.102Z",
+  "created_via": "synapse",
+  "cta_config": {},
+  "custom_config": {
+    "data_management": {
+      "dictionary_data": true
+    },
+    "features": {
+      "blueprint": true,
+      "form_layout": true
+    },
+    "settings": {
+      "carrier": true,
+      "document_type": true,
+      "key_name": true,
+      "keyname_mapping": true
+    }
+  },
+  "dashboard_config": [],
+  "display_name": "Butter Logistics",
+  "edit_config": {},
+  "external_launcher_id": "6aba3434fd6d3800242cbed5",
+  "filter_config": [],
+  "flow": {
+    "analytics_info": {
+      "valid_status": [
+        {
+          "key": "extract_email.error",
+          "value": "false"
+        },
+        {
+          "key": "split_doc.error",
+          "value": false
+        },
+        {
+          "key": "extraction.error",
+          "value": false
+        },
+        {
+          "key": "map_result.error",
+          "value": "false"
+        }
+      ]
+    },
+    "data": {
+      "config": {
+        "business_id": {
+          "name": "Business ID",
+          "type": "text",
+          "value": "6aba302479e5cd001d927920"
+        },
+        "hidden_states": [
+          "is_api_request",
+          "convert_to_pdf",
+          "get_page_count",
+          "validate_attachment",
+          "map_result"
+        ],
+        "operation_id": {
+          "name": "Operation ID",
+          "type": "text",
+          "value": "6aba3434fd6d3800242cbed5"
+        },
+        "operation_name": {
+          "name": "Operation Name",
+          "type": "text",
+          "value": "butter_logistics"
+        },
+        "processing_response_email": {
+          "name": "Response Email",
+          "type": "text",
+          "value": "unnati@rippey.ai"
+        },
+        "product_type": {
+          "name": "Product Type",
+          "type": "text",
+          "value": "indexing_ai"
+        },
+        "reply_email_bucket_path": {
+          "name": "Reply Email Bucket Path",
+          "type": "text",
+          "value": "analytics-email/dev/synapse/json-filing"
+        },
+        "repo_url": {
+          "name": "Client Config Repo URL",
+          "type": "text",
+          "value": "https://api.github.com/repos/Rippey-Intelligence/client_config-butter_logistics/contents"
+        }
+      }
+    },
+    "input_param": {
+      "optional": [
+        {
+          "name": "bucket"
+        },
+        {
+          "name": "key"
+        },
+        {
+          "name": "is_api"
+        },
+        {
+          "name": "sender_email_address"
+        },
+        {
+          "name": "email_subject"
+        },
+        {
+          "name": "sender_name"
+        },
+        {
+          "name": "result"
+        }
+      ]
+    },
+    "sessions": [
+      {
+        "id": "initialization",
+        "name": "Initialization"
+      },
+      {
+        "id": "classification",
+        "name": "Classification"
+      },
+      {
+        "id": "mapping",
+        "name": "Mapping"
+      },
+      {
+        "id": "email",
+        "name": "Email"
+      },
+      {
+        "id": "analytics",
+        "name": "Analytics"
+      },
+      {
+        "id": "final",
+        "name": "Complete"
+      }
+    ],
+    "start_state": "is_api_request",
+    "states": {
+      "api_initialization": {
+        "action_type": "initialization",
+        "description": "Api Initialization",
+        "id": "extract_email",
+        "json_array": [
+          {
+            "key_name": "result",
+            "source": "input.result"
+          },
+          {
+            "key_name": "sender_email_address",
+            "source": "input.sender_email_address"
+          },
+          {
+            "key_name": "email_subject",
+            "source": "input.email_subject"
+          },
+          {
+            "key_name": "sender_user_name",
+            "source": "input.sender_name"
+          }
+        ],
+        "name": "API Initialization",
+        "output": {
+          "success": [
+            "is_extract_error"
+          ]
+        },
+        "post_path": "/analytics/operations/init",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_api}}",
+        "root": "default",
+        "session": "initialization",
+        "type": "CallJSONPost"
+      },
+      "broker_index_push": {
+        "action_type": "split",
+        "description": "Generates an index for document type and respective page numbers",
+        "header_array": [
+          {
+            "key": "x-pe-override_repo_url",
+            "type": "constant",
+            "value": "{{flow_obj.data.config.repo_url.value}}"
+          },
+          {
+            "key": "x-pe-repo_access_token",
+            "type": "constant",
+            "value": "{{{authentication_detail.secret.client_access_token}}}"
+          },
+          {
+            "key": "x-pe-branch",
+            "type": "constant",
+            "value": "dev"
+          }
+        ],
+        "id": "index",
+        "json_array": [
+          {
+            "key_name": "payload.data",
+            "type": "code",
+            "value": "{{{reformat_payload-broker_index}}}"
+          },
+          {
+            "key_name": "route_key",
+            "type": "constant",
+            "value": "model_extraction_v2_dev_es"
+          },
+          {
+            "key_name": "properties.state_key",
+            "type": "constant",
+            "value": "index"
+          },
+          {
+            "key_name": "properties.restart_state",
+            "type": "constant",
+            "value": "index"
+          },
+          {
+            "key_name": "properties.instance_id",
+            "source": "instanceid",
+            "type": "extract"
+          },
+          {
+            "key_name": "properties.operation_id",
+            "source": "config.operation_id.value",
+            "type": "extract"
+          }
+        ],
+        "name": "Index",
+        "output": {
+          "error": [
+            "post_operation_info"
+          ],
+          "success": [
+            "post_operation_info"
+          ]
+        },
+        "post_path": "/broker/push",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_api}}",
+        "root": "default",
+        "session": "classification",
+        "type": "CallJSONPost"
+      },
+      "complete": {
+        "description": "Operation complete state",
+        "id": "complete",
+        "name": "Complete",
+        "session": "final",
+        "type": "Complete"
+      },
+      "extract_email": {
+        "action_type": "email_extraction",
+        "description": "Extract data & attachment from email",
+        "id": "extract_email",
+        "json_array": [
+          {
+            "key_name": "bucket",
+            "source": "input.bucket"
+          },
+          {
+            "key_name": "key",
+            "source": "input.key"
+          }
+        ],
+        "name": "Extract Email",
+        "output": {
+          "success": [
+            "is_extract_error"
+          ]
+        },
+        "post_path": "/email/extract_attachment",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.email_service}}",
+        "root": "default",
+        "session": "initialization",
+        "type": "CallJSONPost"
+      },
+      "get_page_count": {
+        "action_type": "json_view",
+        "description": "Get Page Count",
+        "id": "get_page_count",
+        "json_array": [
+          {
+            "key_name": "files",
+            "source": "generated.extract_email.result",
+            "type": "extract"
+          }
+        ],
+        "name": "Get Page Count",
+        "output": {
+          "error": [
+            "send_error_email"
+          ],
+          "success": [
+            "index"
+          ]
+        },
+        "post_path": "/get-page-count",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.extraction_services}}",
+        "root": "default",
+        "session": "classification",
+        "type": "CallJSONPost"
+      },
+      "handle_merge_file": {
+        "action_type": "json_view",
+        "description": "Handle Merge File",
+        "id": "split_doc",
+        "json_array": [
+          {
+            "key_name": "result",
+            "source": "generated.split_doc.result",
+            "type": "extract"
+          },
+          {
+            "key_name": "operation_id",
+            "source": "data.config.operation_id.value",
+            "type": "extract"
+          },
+          {
+            "key_name": "files",
+            "source": "generated.split_doc.files",
+            "type": "extract"
+          },
+          {
+            "key_name": "identifier",
+            "type": "constant",
+            "value": "reformat_split"
+          },
+          {
+            "key_name": "with_merge_result",
+            "type": "constant",
+            "value": "true"
+          },
+          {
+            "key_name": "db_collections",
+            "type": "constant",
+            "val_type": "array",
+            "value": "data_manifest"
+          },
+          {
+            "key_name": "db_collections",
+            "type": "constant",
+            "val_type": "array",
+            "value": "data_dictionary"
+          }
+        ],
+        "name": "Handle Merge File",
+        "output": {
+          "error": [
+            "send_error_email"
+          ],
+          "success": [
+            "map_result"
+          ]
+        },
+        "post_path": "/analytics/code/execute?exact=true",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_api}}",
+        "root": "default",
+        "session": "classification",
+        "type": "CallJSONPost"
+      },
+      "index": {
+        "action_type": "json_view",
+        "description": "Generates an index for document type and respective page numbers",
+        "header_array": [
+          {
+            "key": "x-pe-override_repo_url",
+            "type": "constant",
+            "value": "{{flow_obj.data.config.repo_url.value}}"
+          },
+          {
+            "key": "x-pe-repo_access_token",
+            "type": "constant",
+            "value": "{{{authentication_detail.github_token.synapse_token}}}"
+          },
+          {
+            "key": "x-pe-branch",
+            "type": "constant",
+            "value": "dev"
+          }
+        ],
+        "id": "index",
+        "json_array": [
+          {
+            "key_name": "data",
+            "type": "code",
+            "value": "function execute() { var pt = _.get(data, 'config.product_type.value', ''); var path = pt + '/aai'; return _.get(data, 'generated.extract_email.result').map(item => ({ ...item, identifier: path, override_identifier: path })); }"
+          }
+        ],
+        "name": "Index",
+        "output": {
+          "error": [
+            "send_error_email"
+          ],
+          "success": [
+            "is_index_error"
+          ]
+        },
+        "post_path": "/ai/v2/model-extraction",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.extraction_services}}",
+        "root": "default",
+        "session": "classification",
+        "type": "CallJSONPost"
+      },
+      "is_api_request": {
+        "action_type": "flow_validation",
+        "dependency": [
+          "input.is_api"
+        ],
+        "description": "Check if request is from api or request has been sent using bot email",
+        "evaluate": [
+          {
+            "==": [
+              {
+                "var": "input.is_api"
+              },
+              "true"
+            ]
+          }
+        ],
+        "id": "is_api_request",
+        "milestone": "true",
+        "name": "Validate Request is from API",
+        "output": {
+          "fail": [
+            "extract_email"
+          ],
+          "success": [
+            "api_initialization"
+          ]
+        },
+        "session": "initialization",
+        "type": "FlowDirection"
+      },
+      "is_extract_error": {
+        "action_type": "flow_validation",
+        "dependency": [
+          "generated.extract_email.error"
+        ],
+        "description": "Check if email extraction is successful",
+        "evaluate": [
+          {
+            "==": [
+              {
+                "var": "generated.extract_email.error"
+              },
+              "true"
+            ]
+          }
+        ],
+        "id": "is_extract_error",
+        "milestone": "true",
+        "name": "Validate Email Extraction",
+        "output": {
+          "fail": [
+            "get_page_count"
+          ],
+          "success": [
+            "send_error_email"
+          ]
+        },
+        "session": "initialization",
+        "type": "FlowDirection"
+      },
+      "is_index_error": {
+        "action_type": "flow_validation",
+        "dependency": [
+          "generated.index.error"
+        ],
+        "description": "Check if document split is successful or not",
+        "evaluate": [
+          {
+            "==": [
+              {
+                "var": "generated.index.error"
+              },
+              true
+            ]
+          }
+        ],
+        "id": "is_index_doc_error",
+        "json_array": [],
+        "milestone": "true",
+        "name": "Validate Document Split",
+        "output": {
+          "fail": [
+            "split_doc"
+          ],
+          "success": [
+            "send_error_email"
+          ]
+        },
+        "session": "classification",
+        "type": "FlowDirection"
+      },
+      "is_split_doc_error": {
+        "action_type": "flow_validation",
+        "dependency": [
+          "generated.split_doc.error"
+        ],
+        "description": "Check if document split is successful or not",
+        "evaluate": [
+          {
+            "==": [
+              {
+                "var": "generated.split_doc.error"
+              },
+              true
+            ]
+          }
+        ],
+        "id": "is_split_doc_error",
+        "milestone": "true",
+        "name": "Validate Document Split",
+        "output": {
+          "fail": [
+            "reformat_classification"
+          ],
+          "success": [
+            "send_error_email"
+          ]
+        },
+        "session": "classification",
+        "type": "FlowDirection"
+      },
+      "is_validate_post_mapping_error": {
+        "action_type": "flow_validation",
+        "dependency": [
+          "generated.map_result.error"
+        ],
+        "description": "Validate Mapping Validation",
+        "evaluate": [
+          {
+            "or": [
+              {
+                "==": [
+                  {
+                    "var": "generated.map_result.error"
+                  },
+                  true
+                ]
+              },
+              {
+                "==": [
+                  {
+                    "var": "generated.map_result.error"
+                  },
+                  "true"
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "is_validate_post_mapping_error",
+        "json_array": [],
+        "milestone": "true",
+        "name": "Validate Mapping Validation",
+        "output": {
+          "fail": [
+            "send_success_email"
+          ],
+          "success": [
+            "post_operation_info"
+          ]
+        },
+        "session": "classification",
+        "type": "FlowDirection"
+      },
+      "map_result": {
+        "action_type": "json_generic_map",
+        "description": "Tailoring extracted data to meet customer needs using customized mapping configurations.",
+        "id": "map_result",
+        "json_array": [
+          {
+            "key_name": "result",
+            "source": "generated.split_doc.result",
+            "type": "extract"
+          },
+          {
+            "key_name": "original_email_url",
+            "source": "generated.extract_email.original_email_url",
+            "type": "extract"
+          },
+          {
+            "key_name": "email_subject",
+            "source": "generated.extract_email.email_subject",
+            "type": "extract"
+          },
+          {
+            "key_name": "generated",
+            "source": "generated",
+            "type": "extract"
+          },
+          {
+            "key_name": "additional_info",
+            "source": "input.additional_info",
+            "type": "extract"
+          },
+          {
+            "key_name": "operation_id",
+            "source": "data.config.operation_id.value",
+            "type": "extract"
+          },
+          {
+            "key_name": "identifier",
+            "type": "constant",
+            "value": "mapping"
+          },
+          {
+            "key_name": "db_collections",
+            "type": "constant",
+            "val_type": "array",
+            "value": "mapping_configuration"
+          }
+        ],
+        "name": "Create Payload",
+        "next_check_state": "validate_pre_mapping",
+        "output": {
+          "error": [
+            "send_error_email"
+          ],
+          "success": [
+            "validate_pre_mapping"
+          ]
+        },
+        "post_path": "/analytics/code/execute?exact=true",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_api}}",
+        "root": "default",
+        "session": "mapping",
+        "type": "CallJSONPost"
+      },
+      "post_operation_info": {
+        "description": "Post Flow To Analytics",
+        "id": "post_operation_info",
+        "json_array": [
+          {
+            "key_name": "operationid",
+            "source": "operationid",
+            "type": "extract"
+          },
+          {
+            "key_name": "instanceid",
+            "source": "instanceid",
+            "type": "extract"
+          },
+          {
+            "key_name": "input",
+            "source": "input",
+            "type": "extract"
+          },
+          {
+            "key_name": "generated",
+            "source": "generated",
+            "type": "extract"
+          },
+          {
+            "key_name": "states",
+            "source": "states",
+            "type": "extract"
+          },
+          {
+            "key_name": "valid_status",
+            "source": "analytics_info.valid_status",
+            "type": "extract"
+          },
+          {
+            "key_name": "state_session_id",
+            "source": "state_session_id",
+            "type": "extract"
+          },
+          {
+            "key_name": "summary_type",
+            "type": "constant",
+            "value": "DOCUMENT_SUMMARY"
+          },
+          {
+            "key_name": "summary_location",
+            "type": "constant",
+            "value": "map_result.result"
+          },
+          {
+            "key_name": "summary_state",
+            "type": "constant",
+            "value": "map_result"
+          }
+        ],
+        "name": "Post Flow To Analytics",
+        "output": {
+          "error": [
+            "complete"
+          ],
+          "success": [
+            "complete"
+          ]
+        },
+        "post_path": "/analytics/instances",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_api}}",
+        "root": "default",
+        "session": "analytics",
+        "type": "CallJSONPost"
+      },
+      "reformat_classification": {
+        "description": "Reformat Split Order",
+        "id": "split_doc",
+        "json_array": [
+          {
+            "key_name": "result",
+            "type": "code",
+            "value": "function execute() { const splitDoc = _.get(data, 'generated.split_doc.data'); return splitDoc.map(i => { if (_.get(i.all_files)) { i.all_files.sort((a, b) => { return (parseInt(a.page_start) - parseInt(b.page_start)); }); }; return i; }); }"
+          },
+          {
+            "key_name": "files",
+            "type": "code",
+            "value": "function execute() { return _.get(data, 'input.split_doc.files').map((file) => _.pick(file, ['file_name', 'file_url'])); }"
+          },
+          {
+            "key_name": "operation_id",
+            "source": "data.config.operation_id.value",
+            "type": "extract"
+          },
+          {
+            "key_name": "request_id",
+            "source": "data.config.operation_id.value",
+            "type": "extract"
+          },
+          {
+            "key_name": "identifier",
+            "type": "constant",
+            "value": "reformat_split"
+          }
+        ],
+        "name": "Split Document V2",
+        "output": {
+          "error": [
+            "send_error_email"
+          ],
+          "success": [
+            "should_process_merge"
+          ]
+        },
+        "post_path": "/analytics/code/execute?exact=true",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_api}}",
+        "root": "default",
+        "session": "classification",
+        "type": "CallJSONPost"
+      },
+      "restart_flow": {
+        "description": "Restart Flow",
+        "id": "restart_flow",
+        "json_array": [],
+        "name": "Restart Flow",
+        "output": {
+          "success": [
+            "validate_post_mapping"
+          ]
+        },
+        "restart_state": "validate_post_mapping_placeholder",
+        "root": "default",
+        "session": "analytics",
+        "state": "restart_operation",
+        "states_to_remove": [
+          "validate_pre_mapping",
+          "validate_post_mapping"
+        ],
+        "type": "CustomProcess"
+      },
+      "restart_flow_split": {
+        "description": "Restart Extract Split",
+        "id": "restart_flow_split",
+        "name": "Restart Flow Split",
+        "output": {
+          "success": [
+            "should_process_merge"
+          ]
+        },
+        "restart_state": "split_doc",
+        "root": "default",
+        "session": "analytics",
+        "state": "restart_operation",
+        "type": "CustomProcess"
+      },
+      "send_error_email": {
+        "action_type": "email_error",
+        "description": "Sends Error Email if there is an error in at least one state.",
+        "id": "send_error_email",
+        "json_array": [
+          {
+            "key_name": "to",
+            "source": "config.processing_response_email.value",
+            "type": "extract",
+            "val_type": "array"
+          },
+          {
+            "key_name": "subject",
+            "type": "constant",
+            "value": "JSON Filing: Unsuccessful"
+          },
+          {
+            "key_name": "from",
+            "type": "constant",
+            "value": "flow@rippey.ai"
+          },
+          {
+            "key_name": "type",
+            "type": "constant",
+            "value": "template"
+          },
+          {
+            "key_name": "template",
+            "type": "constant",
+            "value": "documents/error.hbs"
+          },
+          {
+            "key_name": "generated",
+            "source": "generated",
+            "type": "extract"
+          },
+          {
+            "key_name": "copyToS3",
+            "type": "constant",
+            "value": "true"
+          },
+          {
+            "key_name": "bucketkey",
+            "source": "config.reply_email_bucket_path.value",
+            "type": "extract"
+          },
+          {
+            "key_name": "instanceid",
+            "source": "instanceid",
+            "type": "extract"
+          },
+          {
+            "key_name": "error_info",
+            "source": "error_info",
+            "type": "extract"
+          },
+          {
+            "key_name": "operationid",
+            "source": "operationid",
+            "type": "extract"
+          },
+          {
+            "key_name": "identity",
+            "type": "constant",
+            "value": "document_filing_error"
+          }
+        ],
+        "name": "Send Error Email",
+        "output": {
+          "success": [
+            "post_operation_info"
+          ]
+        },
+        "post_path": "/emails",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_notification}}",
+        "root": "default",
+        "session": "email",
+        "type": "CallJSONPost"
+      },
+      "send_success_email": {
+        "action_type": "email_success",
+        "description": "Send Success Email If each and every  state runs as expected.",
+        "id": "send_success_email",
+        "json_array": [
+          {
+            "key_name": "to",
+            "source": "config.processing_response_email.value",
+            "type": "extract",
+            "val_type": "array"
+          },
+          {
+            "key_name": "subject",
+            "type": "constant",
+            "value": "JSON Filing: Successful"
+          },
+          {
+            "key_name": "type",
+            "type": "constant",
+            "value": "template"
+          },
+          {
+            "key_name": "template",
+            "type": "constant",
+            "value": "documents/success.hbs"
+          },
+          {
+            "key_name": "generated",
+            "source": "generated",
+            "type": "extract"
+          },
+          {
+            "key_name": "identity",
+            "type": "constant",
+            "value": "pg-mvp-json-filing"
+          },
+          {
+            "key_name": "copyToS3",
+            "type": "constant",
+            "value": "true"
+          },
+          {
+            "key_name": "bucketkey",
+            "source": "config.reply_email_bucket_path.value",
+            "type": "extract"
+          },
+          {
+            "key_name": "instanceid",
+            "source": "instanceid",
+            "type": "extract"
+          },
+          {
+            "key_name": "operationid",
+            "source": "operationid",
+            "type": "extract"
+          }
+        ],
+        "name": "Send Success Email",
+        "output": {
+          "success": [
+            "post_operation_info"
+          ]
+        },
+        "post_path": "/emails",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_notification}}",
+        "root": "default",
+        "session": "email",
+        "type": "CallJSONPost"
+      },
+      "should_process_merge": {
+        "action_type": "flow_validation",
+        "dependency": [
+          "generated.split_doc.with_merge_result"
+        ],
+        "description": "Validate If to process merge",
+        "evaluate": [
+          {
+            "==": [
+              {
+                "var": "generated.split_doc.with_merge_result"
+              },
+              true
+            ]
+          }
+        ],
+        "id": "should_process_merge",
+        "json_array": [],
+        "milestone": "true",
+        "name": "Validate If to process merge",
+        "output": {
+          "fail": [
+            "map_result"
+          ],
+          "success": [
+            "handle_merge_file"
+          ]
+        },
+        "session": "classification",
+        "type": "FlowDirection"
+      },
+      "split_doc": {
+        "action_type": "split",
+        "description": "Classify and Split pages of document using custom logics",
+        "id": "split_doc",
+        "json_array": [
+          {
+            "key_name": "files",
+            "type": "code",
+            "value": "function reformatToSplitReorder() { return _.get(data, 'generated.index.results').map((file, index) => ({ is_splittable: true, file_name: _.get(data, `input.index.data.${index}.file_name`), file_url: _.get(data, `input.index.data.${index}.file_url`), reorder_as: _.get(file, 'response').map(item => ({ file_type: _.get(item, 'indexing.classification'), page_order: _.range(_.get(item, 'indexing.page_range.from'), (_.get(item, 'indexing.page_range.to') || 0) + 1 ), })), })); }"
+          }
+        ],
+        "name": "Split Document",
+        "output": {
+          "error": [
+            "send_error_email"
+          ],
+          "success": [
+            "is_split_doc_error"
+          ]
+        },
+        "post_path": "/documents/reorder/v2",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.extraction_services}}",
+        "root": "default",
+        "session": "classification",
+        "type": "CallJSONPost"
+      },
+      "validate_post_mapping": {
+        "action_type": "json_generic_map",
+        "description": "Create Payload",
+        "id": "map_result",
+        "json_array": [
+          {
+            "key_name": "result",
+            "source": "generated.validate_post_mapping_placeholder.result",
+            "type": "extract"
+          },
+          {
+            "key_name": "operation_id",
+            "source": "data.config.operation_id.value",
+            "type": "extract"
+          },
+          {
+            "key_name": "identifier",
+            "type": "constant",
+            "value": "validate_mapping"
+          }
+        ],
+        "name": "Create Payload",
+        "output": {
+          "success": [
+            "is_validate_post_mapping_error"
+          ]
+        },
+        "post_path": "/analytics/code/execute?exact=true",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_api}}",
+        "root": "default",
+        "session": "mapping",
+        "type": "CallJSONPost"
+      },
+      "validate_post_mapping_placeholder": {
+        "action_type": "json_generic_map",
+        "description": "Tailoring extracted data to meet customer needs using customized mapping configurations.",
+        "id": "validate_post_mapping_placeholder",
+        "json_array": [
+          {
+            "key_name": "result",
+            "source": "generated.map_result.result",
+            "type": "extract"
+          },
+          {
+            "key_name": "operation_id",
+            "source": "data.config.operation_id.value",
+            "type": "extract"
+          },
+          {
+            "key_name": "identifier",
+            "type": "constant",
+            "value": "validate_mapping"
+          }
+        ],
+        "name": "Create Payload",
+        "next_check_state": "validate_post_mapping",
+        "output": {
+          "success": [
+            "send_success_email"
+          ]
+        },
+        "post_path": "/analytics/code/execute?exact=true",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_api}}",
+        "root": "default",
+        "session": "mapping",
+        "type": "CallJSONPost"
+      },
+      "validate_pre_mapping": {
+        "action_type": "json_generic_map",
+        "description": "Tailoring extracted data to meet customer needs using customized mapping configurations.",
+        "id": "map_result",
+        "json_array": [
+          {
+            "key_name": "result",
+            "source": "generated.map_result.result",
+            "type": "extract"
+          },
+          {
+            "key_name": "operation_id",
+            "source": "data.config.operation_id.value",
+            "type": "extract"
+          },
+          {
+            "key_name": "identifier",
+            "type": "constant",
+            "value": "validate_mapping"
+          }
+        ],
+        "name": "Create Payload",
+        "output": {
+          "success": [
+            "validate_post_mapping_placeholder"
+          ]
+        },
+        "post_path": "/analytics/code/execute?exact=true",
+        "post_port": "80",
+        "post_url": "{{authentication_detail.service_url.appserver_api}}",
+        "root": "default",
+        "session": "mapping",
+        "type": "CallJSONPost"
+      }
+    }
+  },
+  "flow_config": {},
+  "flow_registry_id": "6aba3434fd6d3800242cbed6",
+  "integration_config": {},
+  "is_default": false,
+  "is_global_dashboard": false,
+  "menu": {
+    "dashboard": true,
+    "processing": true
+  },
+  "name": "Butter Logistics",
+  "operation_name": "Butter Logistics",
+  "operation_ref_id": "6aba3434fd6d3800242cbed5",
+  "operation_type": "document",
+  "product": "flow",
+  "restart_states": {},
+  "secondary_dashboard_config": [],
+  "short_name": "butter_logistics",
+  "status_config": {
+    "overview": [
+      {
+        "all": true,
+        "icon": "https://public-dir.s3.us-east-2.amazonaws.com/db_icons/inbox_filled.svg",
+        "key": "tran_status",
+        "label": "All",
+        "order": 0,
+        "value": null,
+        "visible_in": "single_selection"
+      },
+      {
+        "icon": "https://public-dir.s3.us-east-2.amazonaws.com/icons/clock-gray.svg",
+        "identifier": "QUEUED",
+        "label": "Queued",
+        "order": 1,
+        "status": "QUEUED"
+      },
+      {
+        "icon": "https://public-dir.s3.us-east-2.amazonaws.com/icons/play-blue.svg",
+        "identifier": "PROCESSING",
+        "label": "Processing",
+        "order": 2,
+        "status": "PROCESSING"
+      },
+      {
+        "icon": "https://public-dir.s3.us-east-2.amazonaws.com/icons/charge-orange.svg",
+        "identifier": "PENDING",
+        "label": "Pending",
+        "order": 3,
+        "status": "PENDING"
+      },
+      {
+        "icon": "https://public-dir.s3.us-east-2.amazonaws.com/icons/check-green.svg",
+        "identifier": "COMPLETED",
+        "label": "Completed",
+        "order": 5,
+        "status": "COMPLETED"
+      },
+      {
+        "icon": "https://public-dir.s3.us-east-2.amazonaws.com/icons/info-red.svg",
+        "identifier": "ERROR",
+        "label": "Error",
+        "order": 6,
+        "status": "ERROR"
+      }
+    ],
+    "processing": [
+      {
+        "class": "text-twsuccess",
+        "identifier": "COMPLETED",
+        "label": "COMPLETED",
+        "order": 1,
+        "status": [
+          "COMPLETED",
+          "NA"
+        ]
+      },
+      {
+        "class": "text-twwarning",
+        "identifier": "PENDING",
+        "label": "PENDING",
+        "order": 2,
+        "status": "PENDING"
+      },
+      {
+        "class": "text-twdanger",
+        "identifier": "ERROR",
+        "label": "ERROR",
+        "order": 3,
+        "status": "ERROR"
+      }
+    ]
+  },
+  "status_evaluator": {},
+  "summary_action_types": [],
+  "supported_carriers": [],
+  "trigger": {
+    "email_domains": []
+  },
+  "trigger_config": {},
+  "updated_at": "2026-09-28T09:34:51.726Z",
+  "upload_config": {
+    "upload_keys": [
+      {
+        "label": "Document Name",
+        "name": "name",
+        "type": "text",
+        "validators": {
+          "maxLength": 30,
+          "minLength": 3,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "required": true
+        },
+        "value": ""
+      },
+      {
+        "label": "Document Description/Subject",
+        "name": "subject",
+        "type": "textarea",
+        "validators": {
+          "required": true
+        },
+        "value": ""
+      },
+      {
+        "label": "Upload File",
+        "name": "file",
+        "type": "file",
+        "validators": {
+          "required": true
+        },
+        "value": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "_id": "6aba34c579e5cd001d927da9",
+    "automation_customer_id": "6aba302479e5cd001d927920",
+    "base_view_id": "68bc48694e919e0f907f5be1",
+    "collection_name": "instance_document_summaries",
+    "created_at": "2026-09-28T09:35:01.301Z",
+    "file_view": {
+      "branch_ids": [],
+      "execution_order": [
+        "filter",
+        "fields",
+        "sort",
+        "pagination"
+      ],
+      "fields": [
+        "time_received",
+        "created_at",
+        "file_type",
+        "extraction_rate_all",
+        "file_name",
+        "trigger_type",
+        "error_info",
+        "email_subject",
+        "review_status"
+      ],
+      "filter": [
+        {
+          "field": "time_received",
+          "label": {
+            "access_key": "time_received",
+            "alias": [],
+            "base_injection": false,
+            "baseviewid": "68bc48694e919e0f907f5be1",
+            "convert_timezone": true,
+            "data_type": "date",
+            "hide_in_column": false,
+            "hide_in_filter": false,
+            "id": "68bd9bd1e56ec372dcf07c5b",
+            "is_date_range_field": true,
+            "is_default_sort_field": true,
+            "is_sortable": true,
+            "key": "time_received",
+            "label": "Time Received",
+            "options": [],
+            "product_type": "document",
+            "type": "virtual_key",
+            "updated_at": "2026-09-21T17:34:44.374Z"
+          },
+          "type": "last_30",
+          "value": ""
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "page_size": 50
+      },
+      "search_text": "",
+      "show_data_with_no_branch": false,
+      "sort": [
+        {
+          "_id": "6aba34c579e5cd001d927daa",
+          "field": "time_received",
+          "order": "desc"
+        }
+      ]
+    },
+    "has_file_view": true,
+    "is_archived": false,
+    "is_dummy_view": true,
+    "is_email_transaction_view": false,
+    "label": "All Emails",
+    "operation_id": "6aba3434fd6d3800242cbed5",
+    "order": 4,
+    "product_type": "document",
+    "scope": "private",
+    "show_bulk_action": true,
+    "show_dashboard_count": true,
+    "updated_at": "2026-09-28T09:35:19.381Z",
+    "user_id": "66bc276b77f7e60025525e52",
+    "view": {
+      "branch_ids": [],
+      "execution_order": [
+        "filter",
+        "fields",
+        "sort",
+        "pagination"
+      ],
+      "fields": [
+        "time_received",
+        "executed_date",
+        "assigned_user",
+        "email_subject",
+        "review_status",
+        "tran_status",
+        "error_info",
+        "reexecution_count",
+        "branch",
+        "sender_email_address",
+        "sla_time",
+        "error_category",
+        "notes_details",
+        "last_thread_message"
+      ],
+      "filter": [
+        {
+          "_id": "6aba34c679e5cd001d927ddc",
+          "field": "time_received",
+          "type": "last_30",
+          "value": ""
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "page_size": 50
+      },
+      "search_text": "",
+      "show_data_with_no_branch": false,
+      "sort": [
+        {
+          "_id": "6aba34c579e5cd001d927daa",
+          "field": "time_received",
+          "order": "desc"
+        }
+      ]
+    },
+    "view_type": "email"
+  }
+]

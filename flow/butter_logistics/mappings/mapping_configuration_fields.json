@@ -1,0 +1,722 @@
+[
+  {
+    "_id": "6aba34bb79e5cd001d927d2f",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "classification",
+    "label": "Classification",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 1,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d30",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "bill_of_lading_number",
+    "label": "Bill Of Lading Number",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 2,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d31",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "scac_code",
+    "label": "Scac Code",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 3,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d32",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "bl_type",
+    "label": "Bl Type",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 4,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d33",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "shipped_on_board_date",
+    "label": "Shipped On Board Date",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 5,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d34",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "issue_date",
+    "label": "Issue Date",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 6,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d35",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "issue_place",
+    "label": "Issue Place",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 7,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d36",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "freight_term",
+    "label": "Freight Term",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 8,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d37",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "number_of_originals",
+    "label": "Number Of Originals",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 9,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d38",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "total_quantity",
+    "label": "Total Quantity",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 10,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d39",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "quantity_uom",
+    "label": "Quantity Uom",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 11,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d3a",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "total_gross_weight",
+    "label": "Total Gross Weight",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 12,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d3b",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "weight_uom",
+    "label": "Weight Uom",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 13,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d3c",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "total_volume",
+    "label": "Total Volume",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 14,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d3d",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "volume_uom",
+    "label": "Volume Uom",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 15,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d3e",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "shipper_name",
+    "label": "Shipper Name",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 16,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d3f",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "shipper_address",
+    "label": "Shipper Address",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 17,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d40",
+    "created_at": "2026-09-28T09:34:51.638Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "consignee_name",
+    "label": "Consignee Name",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 18,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.638Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d41",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "consignee_address",
+    "label": "Consignee Address",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 19,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d42",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "notify_name",
+    "label": "Notify Name",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 20,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d43",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "notify_address_details",
+    "label": "Notify Address Details",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 21,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d44",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "carrier_name",
+    "label": "Carrier Name",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 22,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d45",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "forwarding_agent_name",
+    "label": "Forwarding Agent Name",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 23,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d46",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "place_of_receipt",
+    "label": "Place Of Receipt",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 24,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d47",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "pre_carriage_by",
+    "label": "Pre Carriage By",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 25,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d48",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "port_of_loading",
+    "label": "Port Of Loading",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 26,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d49",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "port_of_discharge",
+    "label": "Port Of Discharge",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 27,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d4a",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "place_of_delivery",
+    "label": "Place Of Delivery",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 28,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d4b",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "service_type",
+    "label": "Service Type",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 29,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  },
+  {
+    "_id": "6aba34bb79e5cd001d927d4c",
+    "created_at": "2026-09-28T09:34:51.639Z",
+    "fields": [],
+    "is_temporary": false,
+    "key": "cargo_and_container_details",
+    "label": "Cargo And Container Details",
+    "mapping_configuration_id": "6aba34bafe75cd9862552b13",
+    "order": 30,
+    "remove_empty_array": false,
+    "request_config": {
+      "payload": {
+        "body": [],
+        "query": []
+      },
+      "request_details": {
+        "method": "POST"
+      }
+    },
+    "updated_at": "2026-09-28T09:34:51.639Z",
+    "validator": [],
+    "with_api_dropdown": false,
+    "with_entity_dropdown": false
+  }
+]
